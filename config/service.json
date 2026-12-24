@@ -1,0 +1,9 @@
+{
+  "app": "Crawl",
+  "endpoint": "ipc:crawl",
+  "version": "0.1.0",
+  "max_parallel": 3,
+  "job_timeout_s": 120,
+  "user_agent": "zCrawl-LF/0.1 (+https://github.com/PassByYou888/zCrawl-LF)",
+  "version_note": "0.1.0 - first backend: Scrapy"
+}
