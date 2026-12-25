@@ -68,7 +68,7 @@ Error codes: `BAD_REQUEST`, `INVALID_URL`, `INVALID_RULE`, `BACKEND_UNAVAILABLE`
 
 - `crawl_lf_service.py` — LingoFuse service entry.
 - `src\crawllf\` — `config.py`, `proto.py`, `rules.py`, `worker.py`, `engine.py`, `lfbridge.py`.
-- `clients\pascal\` — `Crawl.*.pas` plus `lf\lingofuse_import.pas` and `lingofuse_helper.pas` (mirrored to `E 盘 zCrawl-LF\clients\pascal\`).
+- `clients\pascal\` — `Crawl.*.pas` plus `lf\lingofuse_import.pas` and `lingofuse_helper.pas` (mirrored to `zCrawl-LF\clients\pascal\`).
 - `demos\pascal\` — CLI 1506, Studio 1507, shared demo kit, README/LEDGER, screenshot.
 - `tests\lf_client_smoke.py` — 10-check service smoke test.
 - `docs\` — `API.md`, `PASCAL_CLIENT.md`, `BUILD_AND_RUN.md`, `ECOSYSTEM.md`.
