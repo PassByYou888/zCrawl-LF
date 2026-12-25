@@ -38,7 +38,7 @@ python tests\lf_client_smoke.py ipc:crawl --shutdown-server
 
 - 库源码：`<repo>\clients\pascal\`（镜像 `E 盘 zCrawl-LF\clients\pascal\`）
 - Q 盘 Demo：`<demo-dir>\`
-- Z 核心单元：编译期从 `X 盘根目录` 根目录复制到 `<demo-dir>\Temp\zcore`（或 `<zcore>`）；FPC 无法用 `-FuX 盘根目录` 搜索网络盘根目录。
+- Z 核心单元：仓库内置完整 Z 系拷贝 `demos\pascal\zcore`，各 `.lpi` 的单元搜索路径直接指向 `..\zcore`，无需任何外部盘符路径。
 - 编译：
 
 ```powershell
