@@ -1,5 +1,9 @@
 # zCrawl-LF
 
+> **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [zpascal.net/](https://zpascal.net/) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/zCrawl-LF/issues)
+
+> 中文版：[README.md](README.md) | English version: [README_en.md](README_en.md)
+
 **面向 Pascal 的本地网页抓取服务：输入网址与规则，输出结构化条目、页面链接或整页 HTML；Scrapy 负责抓取，LingoFuse 负责跨语言 IPC，大结果走 spool 文件 + mmap 零拷贝。**
 
 zCrawl-LF 是 z 系列独立仓库。服务端是一个常驻 Python 进程（`App Crawl`，端点 `ipc:crawl`），把 Scrapy 2.20.0 封装成语义明确的 JSON API：`crawl.info`、`crawl.health`、`crawl.ping`、`crawl.fetch`、`crawl.extract`、`crawl.links`、`crawl.bye`、`crawl.shutdown`。每个抓取任务在独立子进程中运行 `python -m crawllf.worker`，隔离 Twisted reactor，单任务超时与并发数都有上限，不会因一个站点卡死整个服务。Pascal 客户端由 7 个 `Crawl.*.pas` 单元组成，同时附带 13 个已实跑 Demo：命令行 Demo 1506、LCL Studio Demo 1507、10 个实际应用 LCL 窗口 Demo 1559–1568，以及 1 个 Delphi 兼容程序 1569。
