@@ -62,3 +62,28 @@ lazbuild _1507_zCrawl_Studio\zCrawl_Studio.lpi
 
 - Q 盘 `Binary\_1506_zCrawl_CLI.exe` 为旧版本文件，因两个已终止进程句柄未释放而处于删除挂起状态，当前交付二进制为 `_1506_zCrawl_CLI_run.exe`（源码与行为一致）。
 - 日志中的 `(0.00s wall)` 为客户端计时字段展示问题，请求实际耗时正常，后续版本修正。
+
+
+## 2026-12-25 补充实际应用 Demo（1559–1569，实跑与截图）
+
+本次全部新增 Demo 均按知识库 UI 刚性红线用 `.lfm` + `.pas` 成对实现（`{$R *.lfm}`、`Application.Scaled := False`、正文 `Font.Height = -16`），全部经 `lazbuild` 编译并通过 `--auto` 实跑，日志末尾 `DEMO_OK`；截图为真实窗口 PNG（归档在 `screenshots\`），业务导出文件写在 Q 盘工作副本的 `Binary\`。
+
+- **1559 `_1559_zCrawl_JobRadar`** — 职位雷达：抓取 Python 官方招聘页并整理职位表；实跑：采集 17 个职位，页面 1；截图 `screenshots\1559_zCrawl_JobRadar.png`。
+- **1560 `_1560_zCrawl_EventBoard`** — 活动看板：抓取 Python 官方活动列表；实跑：收录 24 场活动，页面 1；截图 `screenshots\1560_zCrawl_EventBoard.png`。
+- **1561 `_1561_zCrawl_DocsOutline`** — 文档目录提取：抓取 Python 标准库目录树；实跑：目录条目 277 条，页面 1；截图 `screenshots\1561_zCrawl_DocsOutline.png`。
+- **1562 `_1562_zCrawl_QuoteCards`** — 名言卡片：分页提取 quotes.toscrape.com 名言；实跑：整理 20 张名言卡片，页面 2；截图 `screenshots\1562_zCrawl_QuoteCards.png`。
+- **1563 `_1563_zCrawl_TagCloud`** — 标签云：统计名言标签频次；实跑：标签出现 40 次，独立标签 23 个，页面 2；截图 `screenshots\1563_zCrawl_TagCloud.png`。
+- **1564 `_1564_zCrawl_Bookshelf`** — 书架盘点：分页采集图书名称与价格；实跑：采集 40 本图书，页面 2；截图 `screenshots\1564_zCrawl_Bookshelf.png`。
+- **1565 `_1565_zCrawl_LinkAtlas`** — 链接地图：按 tag/author/page 分类链接；实跑：链接 36 条（tag=36）；截图 `screenshots\1565_zCrawl_LinkAtlas.png`。
+- **1566 `_1566_zCrawl_BatchPulse`** — 批量站点脉搏：多站点 HTTP 可用性巡检；实跑：巡检 4 站，HTTP 有响应 4 站；截图 `screenshots\1566_zCrawl_BatchPulse.png`。
+- **1567 `_1567_zCrawl_BlobVault`** — 零拷贝归档：保存网页 Blob 到磁盘并校验；实跑：归档 52243 字节，mmap=True，已写 blob_vault.html；截图 `screenshots\1567_zCrawl_BlobVault.png`。
+- **1568 `_1568_zCrawl_SpeedLadder`** — 性能阶梯：对比 fetch 与 1/3 页 extract 耗时；实跑：fetch=6140ms；extract 1页=5829ms / 3页=9766ms；截图 `screenshots\1568_zCrawl_SpeedLadder.png`。
+- **1569 Delphi 兼容** — zCrawl_Compat.exe（Delphi 37 Win64 控制台）；实跑：DELPHI_COMPAT_OK，BLOB mapped=True size=52243。
+
+常用运行方式（示例）：
+
+```powershell
+.\Binary\_1559_zCrawl_JobRadar.exe --auto --base=<demo-dir> --json=result.json --log=run.log --shot=screen.png
+```
+
+每个新增 GUI Demo 都接受 `--auto --base=<demo-dir> --json=<result.json> --log=<run.log> --shot=<screen.png>`，并支持 `--url=` / `--input1=` / `--extra=` / `--input2=` 覆盖默认输入；默认值均指向可访问的真实公开站点，可直接点击窗口按钮复跑。

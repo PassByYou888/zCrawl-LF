@@ -2,7 +2,7 @@
 
 **面向 Pascal 的本地网页抓取服务：输入网址与规则，输出结构化条目、页面链接或整页 HTML；Scrapy 负责抓取，LingoFuse 负责跨语言 IPC，大结果走 spool 文件 + mmap 零拷贝。**
 
-zCrawl-LF 是 z 系列独立仓库。服务端是一个常驻 Python 进程（`App Crawl`，端点 `ipc:crawl`），把 Scrapy 2.20.0 封装成语义明确的 JSON API：`crawl.info`、`crawl.health`、`crawl.ping`、`crawl.fetch`、`crawl.extract`、`crawl.links`、`crawl.bye`、`crawl.shutdown`。每个抓取任务在独立子进程中运行 `python -m crawllf.worker`，隔离 Twisted reactor，单任务超时与并发数都有上限，不会因一个站点卡死整个服务。Pascal 客户端由 7 个 `Crawl.*.pas` 单元组成，同时附带命令行 Demo 1506 与 LCL 窗口 Demo 1507。
+zCrawl-LF 是 z 系列独立仓库。服务端是一个常驻 Python 进程（`App Crawl`，端点 `ipc:crawl`），把 Scrapy 2.20.0 封装成语义明确的 JSON API：`crawl.info`、`crawl.health`、`crawl.ping`、`crawl.fetch`、`crawl.extract`、`crawl.links`、`crawl.bye`、`crawl.shutdown`。每个抓取任务在独立子进程中运行 `python -m crawllf.worker`，隔离 Twisted reactor，单任务超时与并发数都有上限，不会因一个站点卡死整个服务。Pascal 客户端由 7 个 `Crawl.*.pas` 单元组成，同时附带 13 个已实跑 Demo：命令行 Demo 1506、LCL Studio Demo 1507、10 个实际应用 LCL 窗口 Demo 1559–1568，以及 1 个 Delphi 兼容程序 1569。
 
 协议与零拷贝设计从第一天就与语言无关：服务端返回 JSON envelope，`save_blob=true` 时大 payload（整页 HTML 或 items JSON）写入 spool 文件并返回 `{blob:{path,name,size,sha256,mime}}`，Pascal 侧用 Windows `CreateFileMappingW` + `MapViewOfFile` 直接映射读取。以后接入 C++、Go、Rust、C# 等 30 多种语言时，只需各自实现同一套 JSON envelope 与文件映射，不需要改服务端。
 
@@ -14,6 +14,7 @@ zCrawl-LF 是 z 系列独立仓库。服务端是一个常驻 Python 进程（`A
 - `python tests\lf_client_smoke.py ipc:crawl` → `SMOKE PASS passed=10/10`，覆盖 info、health、ping、fetch、fetch+save_blob、extract、extract+save_blob、links、非法 URL 报错、非法规则报错。
 - Pascal CLI Demo 1506 四种模式实跑均为 `DEMO_OK`：`fetch`（HTTP 200）、`extract`（items=2，pages=2，每页 10 条）、`links`、`blob`（日志 `zero-copy map OK: mapped=True size=11064`）。
 - Pascal LCL Demo 1507 `--auto --mode=extract --pages=2` → `items=2 pages=2`、`DEMO_OK`，截图 `True 996x719`，中文界面渲染正常。
+- 2026-12-25 补充 1559–1568 十个实际应用 GUI 全部 `DEMO_OK`（职位雷达 17 职位、活动看板 24 场、文档目录 277 条、名言卡片 20 张、标签云 23 标签、书架 40 本、链接地图 36 条、批量巡检 4 站、零拷贝归档 52243 字节、性能阶梯 6 组耗时），1569 Delphi 兼容程序 `DELPHI_COMPAT_OK`；截图见 `demos\pascal\screenshots\`，台账见 `demos\pascal\LEDGER.md`。
 - FPC 3.2.2 + Lazarus `lazbuild` 编译 CLI 与 Studio 工程均通过，退出码 0。
 - `python -m compileall src crawl_lf_service.py` 通过。
 

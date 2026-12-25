@@ -4,7 +4,7 @@
 
 zCrawl-LF is a standalone repository in the **z** series. A resident Python process (LingoFuse App `Crawl`, endpoint `ipc:crawl`) wraps Scrapy 2.20.0 behind a small JSON API: `crawl.info`, `crawl.health`, `crawl.ping`, `crawl.fetch`, `crawl.extract`, `crawl.links`, `crawl.bye`, `crawl.shutdown`. Every job runs in its own child process (`python -m crawllf.worker`) so Twisted's reactor never has to restart inside the service, and the engine caps concurrency, job timeout and spool lifetime.
 
-The Pascal client consists of seven `Crawl.*.pas` units and ships with two verified demos: CLI 1506 and LCL Studio 1507. The protocol is language-neutral from day one: a JSON envelope plus a blob reference (`{path,name,size,sha256,mime}`) when `save_blob=true`; clients in other languages only need to map the same file, so adding C++, Go, Rust, C# and the rest does not touch the service.
+The Pascal client consists of seven `Crawl.*.pas` units and ships with 13 verified demos: CLI 1506, LCL Studio 1507, ten real-world LCL apps 1559–1568, and Delphi compatibility demo 1569. The protocol is language-neutral from day one: a JSON envelope plus a blob reference (`{path,name,size,sha256,mime}`) when `save_blob=true`; clients in other languages only need to map the same file, so adding C++, Go, Rust, C# and the rest does not touch the service.
 
 ## Verified in this release
 
@@ -14,6 +14,7 @@ All numbers come from real runs on one Windows x64 machine on 2026-12-25:
 - `python tests\lf_client_smoke.py ipc:crawl` → `SMOKE PASS passed=10/10` (info, health, ping, fetch, fetch+blob, extract, extract+blob, links, invalid URL, invalid rule).
 - Pascal CLI demo 1506: `fetch`, `extract`, `links`, `blob` all printed `DEMO_OK`; `blob` logged `zero-copy map OK: mapped=True size=11064`.
 - Pascal Studio demo 1507 `--auto --mode=extract --pages=2` → `items=2 pages=2`, `DEMO_OK`, screenshot `True 996x719`, Chinese UI rendered correctly.
+- 2026-12-25 backfill: real-world GUI demos 1559–1568 all `DEMO_OK`, Delphi compat 1569 `DELPHI_COMPAT_OK`; see `demos/pascal/LEDGER.md` and `demos/pascal/screenshots/`.
 - FPC 3.2.2 + Lazarus `lazbuild` built both demo projects with exit code 0.
 - `python -m compileall src crawl_lf_service.py` passed.
 
