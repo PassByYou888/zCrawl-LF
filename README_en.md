@@ -1,5 +1,9 @@
 # zCrawl-LF
 
+> **Z-series open-source navigation**: this project is part of the Z-series open-source ecosystem. Project entry [zpascal.net/](https://zpascal.net/) · Capability and download overview [zpascal.net](https://zpascal.net/) · Desktop workbench [Z-Studio](https://zpascal.net/zstudio.html) · GitHub [@PassByYou888](https://github.com/PassByYou888) · Feedback [Issues](https://github.com/PassByYou888/zCrawl-LF/issues)
+
+> Chinese version: [README.md](README.md) | English version: [README_en.md](README_en.md)
+
 **A local web-crawling service for Pascal: give it URLs and rules, get structured items, page links or raw HTML. Scrapy does the crawling, LingoFuse carries the cross-language IPC, and large results travel through spool files mapped with `MapViewOfFile`.**
 
 zCrawl-LF is a standalone repository in the **z** series. A resident Python process (LingoFuse App `Crawl`, endpoint `ipc:crawl`) wraps Scrapy 2.20.0 behind a small JSON API: `crawl.info`, `crawl.health`, `crawl.ping`, `crawl.fetch`, `crawl.extract`, `crawl.links`, `crawl.bye`, `crawl.shutdown`. Every job runs in its own child process (`python -m crawllf.worker`) so Twisted's reactor never has to restart inside the service, and the engine caps concurrency, job timeout and spool lifetime.
